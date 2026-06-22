@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[PRODUCT NAME] — PM Essentials</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <style>
+        /* === Theme === */
+        :root {
+            color-scheme: light;
+            --bg: #f7f4ef;
+            --bg-elevated: #fcfbf8;
+            --surface: #ffffff;
+            --surface-soft: #f5f5f5;
+            --border: #dedede;
+            --border-strong: #919191;
+            --text: #242424;
+            --text-muted: #5c5c5c;
+            --text-soft: #6f6f6f;
+            --accent: #FB8D44;
+            --accent-fg: #ffffff;
+            --link: #0F9ED5;
+            --gradient: linear-gradient(90deg, #FDB81A, #F46E61, #F2438A);
+            --shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+            --panel: rgba(255, 255, 255, 0.96);
+            /* Pillar tints */
+            --pillar-vibe: #FB8D44;
+            --pillar-spec: #F46E61;
+            --pillar-analysis: #F2438A;
+            --pillar-decision: #9B6BFF;
+        }
+
+        /* === Reset & Base === */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            font-size: 16px;
+        }
+
+        a { color: var(--link); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        code {
+            font-family: Consolas, "Courier New", Courier, monospace;
+            font-size: 0.85em;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 1px 5px;
+            color: var(--text);
+        }
+
+        /* === Layout === */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        section { padding: 80px 0; }
+        section + section {
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+            padding-top: 120px;
+        }
+        #get-started { margin-top: 0; }
+
+        /* === Header === */
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 28px;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        .header-logo {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+        .header-logo em {
+            font-style: normal;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header-nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+        .header-nav a {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+        }
+        .header-nav a:hover { color: var(--text); text-decoration: none; }
+        .nav-cta {
+            background: var(--gradient);
+            color: #fff !important;
+            border-radius: 0.5rem;
+            padding: 6px 16px;
+            font-weight: 600;
+            font-size: 0.8125rem;
+            text-decoration: none;
+            transition: opacity 0.15s;
+        }
+        .nav-cta:hover { opacity: 0.85; text-decoration: none; }
+
+        /* === Hero === */
+        .hero { padding-top: 100px; padding-bottom: 100px; }
+        .hero-eyebrow {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 18px;
+        }
+        .hero h1 {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 2.75rem;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            max-width: 820px;
+        }
+        .hero-sub {
+            font-size: 1.175rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 720px;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+
+        /* === Buttons === */
+        .btn-primary {
+            display: inline-block;
+            background: var(--gradient);
+            color: var(--accent-fg);
+            border: none;
+            border-radius: 0.625rem;
+            padding: 12px 26px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.15s;
+        }
+        .btn-primary:hover { opacity: 0.85; text-decoration: none; color: var(--accent-fg); }
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border-strong);
+            border-radius: 0.625rem;
+            padding: 12px 26px;
+            font-size: 0.9375rem;
+            font-family: inherit;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-secondary:hover { border-color: var(--text); text-decoration: none; color: var(--text); }
+
+        /* === Section scaffolding === */
+        .section-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        .section-head { margin-bottom: 40px; max-width: 760px; }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.015em;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* === Problem/why prose === */
+        .problem-prose p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            max-width: 820px;
+        }
+        .problem-prose strong { color: var(--text); font-weight: 600; }
+
+        /* === Layered cake === */
+        .cake-wrap { display: flex; flex-direction: column; gap: 32px; }
+
+        .cake-pillars-header {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        @media (max-width: 820px) {
+            .pillars-grid { grid-template-columns: 1fr; }
+        }
+
+        .pillar-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            border-top: 4px solid var(--pillar-color);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .pillar-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .pillar-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--pillar-color);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .pillar-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .pillar-tagline {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+        .pillar-items {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .pillar-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        .pillar-item-name {
+            font-weight: 600;
+            color: var(--text);
+            margin-right: 4px;
+        }
+        .pillar-item-desc { color: var(--text-soft); }
+        .pillar-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: var(--surface-soft);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        /* === Powered by row === */
+        .cake-powered {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px 28px;
+        }
+        .cake-powered-label {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            display: block;
+            margin-bottom: 16px;
+        }
+        .cake-mcp-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .mcp-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.875rem;
+            flex-wrap: wrap;
+        }
+        .mcp-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .mcp-name { font-weight: 600; color: var(--text); }
+        .mcp-arrow { color: var(--text-soft); }
+        .mcp-connects { color: var(--text-muted); flex: 1; min-width: 200px; }
+        .mcp-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: var(--text-soft);
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #16a34a;
+        }
+
+        /* === Get Started steps === */
+        .gs-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .gs-step {
+            display: flex;
+            gap: 20px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px 28px;
+        }
+        .gs-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: #fff;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .gs-body { flex: 1; }
+        .gs-body h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .gs-body p { color: var(--text-muted); margin-bottom: 12px; }
+
+        .code-block {
+            background: #1f1f1f;
+            color: #f3f3f3;
+            border-radius: 8px;
+            padding: 16px 20px;
+            font-family: Consolas, "Courier New", Courier, monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 12px 0;
+            white-space: pre;
+        }
+        .code-comment { color: #8a8a8a; }
+        .code-cmd { color: #FDB81A; }
+
+        .gs-notes {
+            margin-top: 32px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 20px 24px;
+        }
+        .gs-notes h4 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+        .gs-notes ul {
+            list-style: none;
+            padding: 0;
+        }
+        .gs-notes li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border);
+            font-size: 0.925rem;
+            color: var(--text-muted);
+        }
+        .gs-notes li:last-child { border-bottom: none; }
+        .gs-notes strong { color: var(--text); }
+
+        /* === Learn more === */
+        .lm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+        @media (max-width: 720px) {
+            .lm-grid { grid-template-columns: 1fr; }
+        }
+        .lm-col {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        /* === Footer === */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 32px 0;
+            font-size: 0.85rem;
+            color: var(--text-soft);
+        }
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="header-inner">
+            <span class="header-logo"><em>P</em>M Essentials <!-- [PLACEHOLDER: replace with product name] --></span>
+            <nav class="header-nav">
+                <a href="#why">Why</a>
+                <a href="#whats-inside">What's inside</a>
+                <a href="#get-started">Get Started</a>
+                <a href="#contribute">Contribute</a>
+                <a href="#learn-more">Learn More</a>
+                <a href="#get-started" class="nav-cta">Get started</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-eyebrow">PM Essentials <!-- [PLACEHOLDER: eyebrow tag] --></div>
+            <h1>Your launchpad for vibecoding, specs, analysis, and decisions.</h1>
+            <p class="hero-sub">
+                <!-- [PLACEHOLDER: replace with your team's tagline. 1-2 sentences on who this is for and what they get.] -->
+                A shared toolkit built by the PM team, for the PM team. One place to find the tools, templates, and playbooks that turn your day-to-day from setup-and-search into ship-and-iterate.
+            </p>
+            <div class="hero-actions">
+                <a href="#get-started" class="btn-primary">Get Started →</a>
+                <a href="#whats-inside" class="btn-secondary">See what's inside</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHY ===== -->
+    <section id="why">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-label">Why this exists</div>
+                <h2 class="section-title">Many hands. One shared toolkit.</h2>
+            </div>
+
+            <div class="problem-prose">
+                <p>
+                    <!-- [PLACEHOLDER: paragraph 1 — the silo problem] -->
+                    Every PM on the team is building useful things — a prompt that drafts a spec, a Kusto query that surfaces the right metric, a deck template that just works, a notebook for digging into A/B results. We hit a hurdle, hack together a fix, ship the task, and move on. <strong>That's powerful — but without a shared layer, we build in silos and reinvent the same wheels.</strong>
+                </p>
+                <p>
+                    <!-- [PLACEHOLDER: paragraph 2 — the flip / shared baseline] -->
+                    This page flips that default. When you set up your workstation here, you get everything the team has already built — tested templates, agents, and playbooks ready to use on day one. And when you <a href="#contribute">contribute back</a>, your work goes from personal artifact to shared infrastructure overnight. <strong>Every PM who joins raises the floor for the whole team.</strong>
+                </p>
+                <p>
+                    <!-- [PLACEHOLDER: paragraph 3 — the moving target] -->
+                    An AI-ready PM workstation isn't a one-time setup — it's a moving target. New tools, models, dashboards, and connections land every week. We do the legwork here so every PM gets the same healthy baseline, with the latest tools wired up out of the box.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHAT'S INSIDE ===== -->
+    <section id="whats-inside">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-label">What's inside</div>
+                <h2 class="section-title">Four pillars of an AI-first PM workflow</h2>
+                <p class="section-desc">
+                    Templates, agents, and playbooks already in your hands — grouped by the work you actually do.
+                </p>
+            </div>
+
+            <div class="cake-wrap">
+
+                <!-- ===== Top tier: 4 pillars ===== -->
+                <div>
+                    <div class="cake-pillars-header">The pillars — what you reach for daily</div>
+                    <div class="pillars-grid">
+
+                        <!-- Pillar 1: Vibecoding -->
+                        <div class="pillar-card" style="--pillar-color: var(--pillar-vibe);">
+                            <div class="pillar-head">
+                                <div class="pillar-icon">🎨</div>
+                                <div>
+                                    <div class="pillar-name">Vibecoding</div>
+                                    <div class="pillar-tagline">Prototype fast. Ship the idea, not the boilerplate.</div>
+                                </div>
+                            </div>
+                            <div class="pillar-items">
+                                <!-- [PLACEHOLDER: replace with your real tools/links] -->
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">Copilot CLI</span>
+                                        <span class="pillar-item-desc">— Terminal-native AI for code, scripts, infra.</span>
+                                    </div>
+                                    <span class="pillar-badge">Tool</span>
+                                </div>
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">VS Code + Copilot</span>
+                                        <span class="pillar-item-desc">— Recommended extensions and settings sync.</span>
+                                    </div>
+                                    <span class="pillar-badge">Tool</span>
+                                </div>
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">Prompt Library</span>
+                                        <span class="pillar-item-desc">— Curated prompts for spec'ing, code, comms.</span>
+                                    </div>
+                                    <span class="pillar-badge">Library</span>
+                                </div>
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">Prototype Sandbox</span>
+                                        <span class="pillar-item-desc">— Boilerplate repo for one-day prototypes.</span>
+                                    </div>
+                                    <span class="pillar-badge">Template</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pillar 2: Spec'ing -->
+                        <div class="pillar-card" style="--pillar-color: var(--pillar-spec);">
+                            <div class="pillar-head">
+                                <div class="pillar-icon">📝</div>
+                                <div>
+                                    <div class="pillar-name">Spec'ing</div>
+                                    <div class="pillar-tagline">From idea to reviewable doc in a single sitting.</div>
+                                </div>
+                            </div>
+                            <div class="pillar-items">
+                                <!-- [PLACEHOLDER: replace with your real tools/links] -->
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">PRD Template</span>
+                                        <span class="pillar-item-desc">— Problem → solution → success metrics scaffold.</span>
+                                    </div>
+                                    <span class="pillar-badge">Template</span>
+                                </div>
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">One-pager</span>
+                                        <span class="pillar-item-desc">— For leadership reviews and fast alignment.</span>
+                                    </div>
+                                    <span class="pillar-badge">Template</span>
+                                </div>
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">Spec Reviewer Agent</span>
+                                        <span class="pillar-item-desc">— Critiques your draft against team rubric.</span>
+                                    </div>
+                                    <span class="pillar-badge">Agent</span>
+                                </div>
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">ADR Template</span>
+                                        <span class="pillar-item-desc">— Architecture decisions, captured durably.</span>
+                                    </div>
+                                    <span class="pillar-badge">Template</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pillar 3: Analysis -->
+                        <div class="pillar-card" style="--pillar-color: var(--pillar-analysis);">
+                            <div class="pillar-head">
+                                <div class="pillar-icon">📊</div>
+                                <div>
+                                    <div class="pillar-name">Analysis</div>
+                                    <div class="pillar-tagline">Find the signal. Cite the source. Move on.</div>
+                                </div>
+                            </div>
+                            <div class="pillar-items">
+                                <!-- [PLACEHOLDER: replace with your real tools/links] -->
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">Kusto Helper</span>
+                                        <span class="pillar-item-desc">— Query patterns + reusable functions.</span>
+                                    </div>
+                                    <span class="pillar-badge">Tool</span>
+                                </div>
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">Telemetry Dashboards</span>
+                                        <span class="pillar-item-desc">— The dashboards every PM should bookmark.</span>
+                                    </div>
+                                    <span class="pillar-badge">Links</span>
+                                </div>
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">A/B Playbook</span>
+                                        <span class="pillar-item-desc">— Plan, ship, read out an experiment.</span>
+                                    </div>
+                                    <span class="pillar-badge">Playbook</span>
+                                </div>
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">User Research Repo</span>
+                                        <span class="pillar-item-desc">— Prior studies, transcripts, themes.</span>
+                                    </div>
+                                    <span class="pillar-badge">Library</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pillar 4: Decision Making -->
+                        <div class="pillar-card" style="--pillar-color: var(--pillar-decision);">
+                            <div class="pillar-head">
+                                <div class="pillar-icon">⚖️</div>
+                                <div>
+                                    <div class="pillar-name">Decision Making</div>
+                                    <div class="pillar-tagline">Make the call. Write it down. Move forward.</div>
+                                </div>
+                            </div>
+                            <div class="pillar-items">
+                                <!-- [PLACEHOLDER: replace with your real tools/links] -->
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">Decision Log</span>
+                                        <span class="pillar-item-desc">— Team-wide log of what we decided and why.</span>
+                                    </div>
+                                    <span class="pillar-badge">Log</span>
+                                </div>
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">RICE Calculator</span>
+                                        <span class="pillar-item-desc">— Prioritize a backlog in 5 minutes.</span>
+                                    </div>
+                                    <span class="pillar-badge">Tool</span>
+                                </div>
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">Tradeoff Framework</span>
+                                        <span class="pillar-item-desc">— Force a clear pick between options.</span>
+                                    </div>
+                                    <span class="pillar-badge">Framework</span>
+                                </div>
+                                <div class="pillar-item">
+                                    <div>
+                                        <span class="pillar-item-name">Escalation Map</span>
+                                        <span class="pillar-item-desc">— Who to pull in for which kind of call.</span>
+                                    </div>
+                                    <span class="pillar-badge">Reference</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ===== Bottom tier: Powered by ===== -->
+                <div class="cake-powered">
+                    <span class="cake-powered-label">⚡ Powered by — your data &amp; tool connections</span>
+                    <div class="cake-mcp-row">
+                        <!-- [PLACEHOLDER: replace with your real data sources / MCP servers] -->
+                        <div class="mcp-row">
+                            <div class="mcp-icon" style="background: #FDB81A;">KS</div>
+                            <span class="mcp-name">Kusto / ADX</span>
+                            <span class="mcp-arrow">→</span>
+                            <span class="mcp-connects">Product telemetry · Usage signals</span>
+                            <span class="mcp-status"><span class="status-dot"></span> Connected</span>
+                        </div>
+                        <div class="mcp-row">
+                            <div class="mcp-icon" style="background: #FB8D44;">AD</div>
+                            <span class="mcp-name">Azure DevOps</span>
+                            <span class="mcp-arrow">→</span>
+                            <span class="mcp-connects">Boards · PRs · Wiki · Builds</span>
+                            <span class="mcp-status"><span class="status-dot"></span> Connected</span>
+                        </div>
+                        <div class="mcp-row">
+                            <div class="mcp-icon" style="background: #F46E61;">GH</div>
+                            <span class="mcp-name">GitHub</span>
+                            <span class="mcp-arrow">→</span>
+                            <span class="mcp-connects">Repos · Issues · PRs · Actions</span>
+                            <span class="mcp-status"><span class="status-dot"></span> Connected</span>
+                        </div>
+                        <div class="mcp-row">
+                            <div class="mcp-icon" style="background: #9B6BFF;">MS</div>
+                            <span class="mcp-name">Microsoft MCPs</span>
+                            <span class="mcp-arrow">→</span>
+                            <span class="mcp-connects">Foundry · Azure · WorkIQ · Teams</span>
+                            <span class="mcp-status"><span class="status-dot"></span> Connected</span>
+                        </div>
+                        <div class="mcp-row">
+                            <div class="mcp-icon" style="background: #F2438A;">PB</div>
+                            <span class="mcp-name">Power BI</span>
+                            <span class="mcp-arrow">→</span>
+                            <span class="mcp-connects">Team dashboards · Executive views</span>
+                            <span class="mcp-status"><span class="status-dot"></span> Connected</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GET STARTED ===== -->
+    <section id="get-started">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-label">Get started</div>
+                <h2 class="section-title">From zero to AI-ready PM workstation in 30 minutes.</h2>
+                <p class="section-desc">
+                    <!-- [PLACEHOLDER: replace with your actual onboarding flow. If you have a bootstrap script, mention it. If not, point at a checklist.] -->
+                    Our onboarding script does the heavy lifting — installs the right tools, wires up connections you're already permissioned for, and sets you up to ship. All you need is your work machine: Windows 11 + PowerShell.
+                </p>
+            </div>
+
+            <div class="gs-steps">
+
+                <div class="gs-step">
+                    <div class="gs-num">1</div>
+                    <div class="gs-body">
+                        <h3>Request access</h3>
+                        <p>Before you install, make sure you have access to the team repos and dashboards. <!-- [PLACEHOLDER: link to access package] --></p>
+                        <a href="#" class="btn-primary" style="margin-bottom: 0;">Request access →</a>
+                    </div>
+                </div>
+
+                <div class="gs-step">
+                    <div class="gs-num">2</div>
+                    <div class="gs-body">
+                        <h3>Download the installer</h3>
+                        <p>Click the link below. Your Microsoft login signs you in — you'll just see a file download start. Save it to your Downloads folder. The file is <code>bootstrap.ps1</code> — a PowerShell script that does the setup. <!-- [PLACEHOLDER: replace href with your aka.ms link or release URL] --></p>
+                        <a href="#" class="btn-primary" style="margin-bottom: 0;">Download the setup script →</a>
+                    </div>
+                </div>
+
+                <div class="gs-step">
+                    <div class="gs-num">3</div>
+                    <div class="gs-body">
+                        <h3>Run it in PowerShell</h3>
+                        <p>Open Windows PowerShell from the Start menu. Then paste these two lines and press Enter:</p>
+<div class="code-block"><span class="code-comment"># Tell Windows it's safe to run, then start the setup</span>
+<span class="code-cmd">Unblock-File</span> -Path $env:USERPROFILE\Downloads\bootstrap.ps1
+<span class="code-cmd">&amp;</span> $env:USERPROFILE\Downloads\bootstrap.ps1</div>
+                        <p style="font-size: 0.85rem; color: var(--text-soft);"><em>Why two lines?</em> Windows blocks downloaded scripts by default. The first line tells Windows you trust this file. The second runs it.</p>
+                        <p style="margin-top: 12px;"><strong>Then sit back.</strong> The script installs the tools the team uses — VS Code, Git, Python, Node, Copilot, plus the data connectors. Anything you already have gets skipped.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="gs-notes">
+                <h4>Common hiccups (and quick fixes)</h4>
+                <ul>
+                    <li><strong>"winget is not on PATH"</strong> — open Microsoft Store, search <em>App Installer</em>, install it, re-run the script.</li>
+                    <li><strong>"Refusing to run as Administrator"</strong> — close the admin PowerShell, open a regular one (just search "PowerShell" — don't right-click "Run as admin").</li>
+                    <li><strong>Execution-policy error</strong> — the <code>Unblock-File</code> step didn't stick. Re-run it against the file's current location.</li>
+                    <li><strong>One component fails, the rest keep going</strong> — by design. Fix the issue and re-run with <code>-Only &lt;module-name&gt;</code> to retry just that part.</li>
+                    <li><strong>Still stuck?</strong> Post in our <a href="#"><strong>Teams channel</strong></a> <!-- [PLACEHOLDER: replace href with Teams channel link] --> — someone will help you the same day.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTRIBUTE ===== -->
+    <section id="contribute">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-label">Contribute</div>
+                <h2 class="section-title">Turn your workflows into shared tools</h2>
+                <p class="section-desc">
+                    Everything above? Contributed by PMs like you. That automation you've built that just works? Five minutes to package and share with the team.
+                </p>
+            </div>
+
+            <div class="gs-steps">
+
+                <div class="gs-step">
+                    <div class="gs-num">1</div>
+                    <div class="gs-body">
+                        <h3>Request repo access</h3>
+                        <p>You'll need write access to the team's contribution repo. <!-- [PLACEHOLDER: link to MyAccess / repo request] --> Request via <a href="#">MyAccess</a>.</p>
+                    </div>
+                </div>
+
+                <div class="gs-step">
+                    <div class="gs-num">2</div>
+                    <div class="gs-body">
+                        <h3>Package your work</h3>
+                        <p>Drop your template, agent, prompt, or script into a folder under <code>contrib/&lt;your-thing&gt;/</code>. Include a short <code>README.md</code> describing what it does and how to use it. <!-- [PLACEHOLDER: confirm contrib path] --></p>
+                    </div>
+                </div>
+
+                <div class="gs-step">
+                    <div class="gs-num">3</div>
+                    <div class="gs-body">
+                        <h3>Open a PR</h3>
+                        <p>Push a branch, open a pull request. Lightweight peer review only — no schema enforcement, no naming bureaucracy. Ship fast, iterate later.</p>
+                    </div>
+                </div>
+
+                <div class="gs-step">
+                    <div class="gs-num">4</div>
+                    <div class="gs-body">
+                        <h3>It ships to everyone</h3>
+                        <p>Once merged, your contribution is mirrored to every teammate's workstation on their next setup re-run. Your personal tool becomes shared infrastructure — versioned, visible, extendable.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="gs-notes">
+                <h4>What counts as a contribution?</h4>
+                <ul>
+                    <li><strong>A template</strong> — PRD, one-pager, decision log, research brief, retro doc.</li>
+                    <li><strong>An agent</strong> — a persona with instructions, tool access, and context (e.g. your team's spec reviewer).</li>
+                    <li><strong>A skill or prompt</strong> — a repeatable prompt + reference bundle (e.g. "draft release notes from ADO queries").</li>
+                    <li><strong>A workflow script</strong> — automation that saves time (e.g. a PowerShell module, a notebook).</li>
+                    <li><strong>Reference material</strong> — curated docs, decision logs, domain knowledge that grounds AI answers.</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 32px;">
+                <a href="#" class="btn-primary">Read the contribution guide →</a>
+                <a href="#" class="btn-secondary" style="margin-left: 12px;">Browse what's shipped</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LEARN MORE ===== -->
+    <section id="learn-more">
+        <div class="container">
+            <div class="section-head" style="text-align: center; margin: 0 auto 40px;">
+                <div class="section-label">Learn more</div>
+            </div>
+            <div class="lm-grid">
+                <div class="lm-col">
+                    <div class="section-head">
+                        <h2 class="section-title">Team docs</h2>
+                        <p class="section-desc">
+                            Full documentation, tutorials, and the latest updates — all in one place.
+                        </p>
+                    </div>
+                    <a href="#" class="btn-primary">Visit the docs →</a>
+                    <!-- [PLACEHOLDER: replace href with your wiki / docs link] -->
+                </div>
+
+                <div class="lm-col">
+                    <div class="section-head">
+                        <h2 class="section-title">Need support?</h2>
+                        <p class="section-desc">
+                            Ask a question, share a tip, or get help from the team in our Teams channel.
+                        </p>
+                    </div>
+                    <a href="#" class="btn-primary">Join the Teams channel →</a>
+                    <!-- [PLACEHOLDER: replace href with your Teams channel deep link] -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <span>© 2026 · PM Essentials · Built by the team, for the team.</span>
+                <span><a href="#">Edit this page on GitHub</a> <!-- [PLACEHOLDER: link to repo --></span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
